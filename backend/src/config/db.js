@@ -1,16 +1,26 @@
 
 const { Pool, types } = require("pg");
 
-types.setTypeParser(1082, (value) => value);
 require("dotenv").config();
 
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-});
+types.setTypeParser(1082, (value) => value);
+
+const isProduction = process.env.NODE_ENV === "production";
+
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: isProduction
+        ? { rejectUnauthorized: false }
+        : undefined,
+    })
+  : new Pool({
+      host: process.env.DB_HOST,
+      port: process.env.DB_PORT,
+      database: process.env.DB_NAME,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+    });
 
 pool.on("connect", () => {
   console.log("PostgreSQL connected successfully!");
