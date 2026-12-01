@@ -17,7 +17,22 @@ const TODAY_DATE = (() => {
 })();
 function App() {
   const [isLogin, setIsLogin] = useState(true);
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => {
+  const token = localStorage.getItem("token");
+  const savedUser = localStorage.getItem("user");
+
+  if (!token || !savedUser) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(savedUser);
+  } catch {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    return null;
+  }
+});
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

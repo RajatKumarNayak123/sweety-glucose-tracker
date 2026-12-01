@@ -258,51 +258,100 @@
 
 /* Dashboard */
 
+/* ================================
+   DASHBOARD PAGE
+================================ */
+
 .dashboard-page {
   min-height: 100vh;
   background: #f7f6ff;
 }
 
+/* ================================
+   DASHBOARD TOP BAR
+================================ */
+
 .dashboard-header {
-  background: white;
-  padding: 18px 6%;
+  background: linear-gradient(110deg, #ffffff 0%, #f5f1ff 100%);
+  padding: 17px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 2px 15px rgba(50, 40, 100, 0.06);
+  box-shadow: 0 4px 22px rgba(80, 55, 150, 0.09);
+  border-bottom: 1px solid #eee8ff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
 .dashboard-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #7656d6;
+  gap: 12px;
+  color: #6845cf;
 }
 
 .dashboard-brand span {
-  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  color: white;
+  background: linear-gradient(135deg, #9878f3, #6845cf);
+  border-radius: 14px;
+  box-shadow: 0 5px 13px rgba(104, 69, 207, 0.25);
 }
 
 .dashboard-brand h1 {
-  font-size: 24px;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
   margin: 0;
 }
 
 .user-info {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   color: #55536e;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 8px 9px 8px 17px;
+  border: 1px solid #ebe5ff;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(80, 55, 150, 0.05);
+}
+
+.user-info span {
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .user-info button {
-  background: #7656d6;
+  background: linear-gradient(135deg, #8b6be8, #6845cf);
   color: white;
   border: none;
-  border-radius: 9px;
-  padding: 10px 20px;
+  border-radius: 10px;
+  padding: 10px 19px;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.25s ease;
 }
+
+.user-info button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(104, 69, 207, 0.28);
+}
+
+.user-info button:active {
+  transform: scale(0.97);
+}
+
+/* ================================
+   DASHBOARD CONTENT
+================================ */
 
 .dashboard-content {
   max-width: 1200px;
@@ -310,16 +359,31 @@
   padding: 55px 25px;
 }
 
-.dashboard-content h2 {
-  font-size: 30px;
+/* Welcome Heading */
+
+.dashboard-content > h2 {
+  font-size: 32px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
   color: #292644;
-  margin-bottom: 8px;
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 5px solid #8060df;
 }
+
+/* Welcome Subtitle */
 
 .dashboard-content > p {
   color: #85829c;
-  margin-bottom: 35px;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0 0 38px;
+  padding-left: 21px;
 }
+
+/* ================================
+   DASHBOARD OVERVIEW CARDS
+================================ */
 
 .dashboard-cards {
   display: grid;
@@ -333,12 +397,19 @@
   border-radius: 18px;
   box-shadow: 0 5px 25px rgba(50, 40, 100, 0.05);
   border: 1px solid #eeebfa;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(80, 55, 150, 0.10);
 }
 
 .dashboard-card h3 {
   color: #77738f;
   font-size: 15px;
   font-weight: 500;
+  margin-top: 0;
 }
 
 .dashboard-card p {
@@ -348,24 +419,68 @@
   margin-bottom: 0;
 }
 
+/* ================================
+   MOBILE RESPONSIVE
+================================ */
+
 @media (max-width: 650px) {
   .dashboard-header {
-    padding: 15px 4%;
+    padding: 13px 4%;
+    gap: 10px;
+  }
+
+  .dashboard-brand {
+    gap: 8px;
+  }
+
+  .dashboard-brand span {
+    width: 37px;
+    height: 37px;
+    font-size: 21px;
+    border-radius: 11px;
+  }
+
+  .dashboard-brand h1 {
+    font-size: 20px;
   }
 
   .user-info {
     gap: 8px;
-    font-size: 13px;
+    padding: 6px;
   }
 
-  .dashboard-cards {
-    grid-template-columns: 1fr;
+  .user-info span {
+    font-size: 11px;
+  }
+
+  .user-info button {
+    padding: 9px 12px;
+    font-size: 11px;
   }
 
   .dashboard-content {
     padding: 35px 18px;
   }
+
+  .dashboard-content > h2 {
+    font-size: 26px;
+  }
+
+  .dashboard-content > p {
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dashboard-card {
+    padding: 23px;
+  }
 }
+
 
 /* Add Glucose Reading Form */
 
