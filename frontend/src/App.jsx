@@ -64,27 +64,27 @@ const todayDate = `${today.getFullYear()}-${String(
   monthlyResponse,
   previousMonthResponse,
 ] = await Promise.all([
-  fetch("http://localhost:5000/api/glucose", {
+  fetch("https://sweety-glucose-tracker-d0xu.onrender.com/api/glucose", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   }),
 
-  fetch("http://localhost:5000/api/reports/summary", {
+  fetch("https://sweety-glucose-tracker-d0xu.onrender.com/api/reports/summary", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
   }),
 
-  fetch(`http://localhost:5000/api/reports/daily?date=${todayDate}`, {
+  fetch(`https://sweety-glucose-tracker-d0xu.onrender.com/api/reports/daily?date=${todayDate}`, {
   headers: { Authorization: `Bearer ${token}` },
 }),
 
-  fetch(`http://localhost:5000/api/reports/month-to-date?date=${todayDate}`, {
+  fetch(`https://sweety-glucose-tracker-d0xu.onrender.com/api/reports/month-to-date?date=${todayDate}`, {
   headers: { Authorization: `Bearer ${token}` },
 }),
 
-  fetch("http://localhost:5000/api/reports/previous-month", {
+  fetch("https://sweety-glucose-tracker-d0xu.onrender.com/api/reports/previous-month", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -149,7 +149,7 @@ const handleDeleteReading = async (id) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/glucose/${id}`,
+      `https://sweety-glucose-tracker-d0xu.onrender.com/api/glucose/${id}`,
       {
         method: "DELETE",
         headers: {
@@ -186,7 +186,7 @@ const handleUpdateReading = async (e) => {
 
   try {
     const response = await fetch(
-      `http://localhost:5000/api/glucose/${editingReadingId}`,
+      `https://sweety-glucose-tracker-d0xu.onrender.com/api/glucose/${editingReadingId}`,
       {
         method: "PUT",
         headers: {
@@ -222,7 +222,7 @@ const handleAddReading = async (e) => {
   const token = localStorage.getItem("token");
 
   try {
-    const response = await fetch("http://localhost:5000/api/glucose", {
+    const response = await fetch("https://sweety-glucose-tracker-d0xu.onrender.com/api/glucose", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -257,7 +257,7 @@ const handleSubmit = async (e) => {
     const endpoint = isLogin ? "login" : "signup";
 
     const response = await fetch(
-      `http://localhost:5000/api/auth/${endpoint}`,
+      `https://sweety-glucose-tracker-d0xu.onrender.com/api/auth/${endpoint}`,
       {
         method: "POST",
         headers: {
