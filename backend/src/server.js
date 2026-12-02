@@ -12,7 +12,8 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  process.env.FRONTEND_URL,
+  process.env.FRONTEND_URL?.trim().replace(/\/$/, ""),
+  "https://sweety-glucose-tracker-eight.vercel.app",
 ].filter(Boolean);
 
 app.use(
