@@ -1,4 +1,4 @@
-# GlucoCare – Blood Glucose Tracker
+# Sweety – Blood Glucose Tracker
 
 A full-stack web application to record, manage, and monitor blood glucose readings with secure authentication, reports, statistics, and visual trends.
 

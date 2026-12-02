@@ -300,7 +300,7 @@ const handleSubmit = async (e) => {
       <header className="dashboard-header">
         <div className="dashboard-brand">
           <span>♥</span>
-          <h1>GlucoCare</h1>
+          <h1>Sweety</h1>
         </div>
 
         <div className="user-info">
@@ -530,7 +530,7 @@ const handleSubmit = async (e) => {
       <div className="auth-container">
         <div className="brand">
           <div className="brand-icon">♥</div>
-          <h1>GlucoCare</h1>
+          <h1>Sweety</h1>
           <p>Blood Glucose Tracker</p>
         </div>
 
